@@ -1,0 +1,54 @@
+:root{color-scheme:light dark;--fundo:light-dark(#fff,#1b1311);--tinta:light-dark(#241614,#f6ebe6);--fraca:light-dark(#6d5a55,#bfa9a2);--cor:#a3271f;--sol:#f5b83d;--chip:light-dark(#f3e6e1,#33241f)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body.preso{overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+
+header{background:var(--cor);color:#fff;padding:max(22px,env(safe-area-inset-top)) 16px 18px}
+.topo{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+h1{margin:0;font:700 clamp(30px,6vw,46px)/1.05 Rockwell,"Roboto Slab","Bookman Old Style",Georgia,serif}
+header p{margin:8px 0 0}
+.busca{flex:0 1 320px}
+.busca span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.busca input{width:100%;height:44px;border:0;border-radius:22px;padding:0 18px;background:#fff;color:#241614}
+
+.barra{position:sticky;top:0;z-index:2;background:var(--fundo);box-shadow:0 1px 0 var(--chip);padding-top:10px}
+.pessoas{display:flex;gap:6px;overflow-x:auto;padding:4px 16px 8px;scrollbar-width:thin}
+.pessoas button{flex:none;width:76px;border:0;background:none;padding:0;font-size:13px;line-height:1.2;text-align:center}
+.pessoas i{display:block;width:58px;height:58px;margin:0 auto 5px;border-radius:50%;background-color:var(--chip);background-repeat:no-repeat;box-shadow:0 0 0 2px var(--chip)}
+.pessoas [aria-pressed=true]{font-weight:700}
+.pessoas [aria-pressed=true] i{box-shadow:0 0 0 4px var(--sol)}
+.pessoas button:disabled{opacity:.3;cursor:default}
+.linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:2px 16px 10px}
+.linha select,.linha button{height:44px;border:0;border-radius:10px;background:var(--chip);padding:0 12px;flex:0 1 auto}
+.linha select option{background:var(--fundo)}
+.linha button{background:var(--cor);color:#fff}
+#conta{margin-left:auto;color:var(--fraca);font-size:14px}
+
+main{padding:0 16px 48px}
+h2{margin:26px 0 12px;font:700 24px/1.1 Rockwell,"Roboto Slab","Bookman Old Style",Georgia,serif}
+h2 small{font:400 14px system-ui,sans-serif;color:var(--fraca);margin-left:6px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-flow:dense;gap:10px}
+.g a{display:block;position:relative;border-radius:8px;overflow:hidden;background:var(--chip);aspect-ratio:3/4}
+.g a.larga{grid-column:span 2;aspect-ratio:16/9;align-self:start}
+.g img{display:block;width:100%;height:100%;object-fit:cover}
+.g span{position:absolute;inset:auto 0 0;padding:26px 9px 7px;color:#fff;font-size:13px;line-height:1.25;background:linear-gradient(#0000,#000c)}
+@media(hover:hover){.g span{opacity:0;transition:opacity .15s}.g a:hover span,.g a:focus-visible span{opacity:1}}
+#vazio{text-align:center;padding:40px 16px;color:var(--fraca)}
+@media(max-width:560px){main{padding:0 8px 40px}h2{padding-left:8px}.g{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.g a{border-radius:4px}.g span{display:none}.linha{flex-wrap:nowrap;gap:6px}.linha select,.linha button{padding:0 8px}.linha select{flex:1 1 0}#conta{white-space:nowrap;font-size:13px}}
+@media(max-height:560px){.barra{position:static}}
+
+#ver{position:fixed;inset:0;z-index:9;background:#120b0a;color:#fff;display:flex;flex-direction:column}
+.palco{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;touch-action:pan-y pinch-zoom}
+#grande{max-width:100%;max-height:100%;object-fit:contain;background:center/contain no-repeat;user-select:none;-webkit-user-drag:none}
+.pe{display:flex;gap:14px;align-items:center;padding:10px 16px max(12px,env(safe-area-inset-bottom))}
+.pe div{flex:1}.pe b,.pe span{display:block}.pe b{line-height:1.25}.pe div span,#pos{color:#cbb8b2;font-size:14px}
+#pos{white-space:nowrap}
+#baixar{color:#241614;background:var(--sol);text-decoration:none;border-radius:10px;padding:0 14px;line-height:44px;font-weight:600}
+.seta,#fechar{position:absolute;width:48px;height:48px;border:0;border-radius:50%;background:#000a;color:#fff;font-size:30px;line-height:1;display:grid;place-items:center}
+.seta{top:calc(50% - 48px)}#ant{left:10px}#prox{right:10px}
+#fechar{top:max(10px,env(safe-area-inset-top));right:10px;font-size:20px}
+@media(max-width:560px){.seta{display:none}}

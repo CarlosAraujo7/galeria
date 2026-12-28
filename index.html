@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Galeria da Família</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="As artes da família: escolha uma pessoa e vá passando.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a3271f">
+<meta property="og:title" content="Galeria da Família">
+<meta property="og:description" content="Escolha uma pessoa e vá passando as fotos.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://carlosaraujo7.github.io/galeria/capa.jpg">
+<link rel="icon" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="stylesheet" href="galeria.css?v=1">
+</head>
+<body>
+<header>
+  <div class="topo">
+    <h1>Galeria da Família</h1>
+    <label class="busca"><span>Buscar</span><input id="busca" type="search" placeholder="Buscar pelo nome da arte" autocomplete="off"></label>
+  </div>
+  <p id="dica">Toque em uma pessoa para ver só as artes dela. Toque em duas para ver as duas juntas.</p>
+</header>
+<nav class="barra" aria-label="Filtros">
+  <div class="pessoas" id="pessoas"></div>
+  <div class="linha">
+    <select id="mundo" aria-label="Mundo"></select>
+    <select id="tipo" aria-label="Tipo de imagem">
+      <option value="">Tudo</option><option value="a">Artes e cartas</option><option value="c">Cenas da história</option><option value="l">Lugares</option>
+    </select>
+    <output id="conta"></output>
+    <button id="limpar" hidden>Limpar</button>
+  </div>
+</nav>
+<main id="grade"></main>
+<p id="vazio" hidden>Nenhuma arte com esses filtros.</p>
+<div id="ver" role="dialog" aria-modal="true" aria-label="Imagem grande" hidden>
+  <div class="palco"><img id="grande" alt=""></div>
+  <button id="ant" class="seta" aria-label="Anterior">‹</button>
+  <button id="prox" class="seta" aria-label="Próxima">›</button>
+  <button id="fechar" aria-label="Fechar">✕</button>
+  <div class="pe">
+    <div><b id="nome"></b><span id="quem"></span></div>
+    <span id="pos"></span>
+    <a id="baixar" download>Baixar</a>
+  </div>
+</div>
+<script src="dados.js?v=1"></script>
+<script src="rostos.js?v=1"></script>
+<script src="galeria.js?v=1"></script>
+</body>
+</html>

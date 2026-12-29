@@ -15,7 +15,6 @@ window.ROSTOS = {
   'seu-plinio': ['carta-historia-seu-placido', 49, 37, 3],
   'bonfim': ['carta-espaco-good-end', 51, 31, 2.8],
   'pablo-soares': ['039-paulo', 50, 28, 3],
-  'caio': ['carta-musica-caique', 49, 29, 2.8],
   'vinicius': ['carta-espaco-venancio', 51, 26, 2.8],
   'bruno': ['23', 34, 36, 3],
   'kaue': ['74', 44, 39, 2.4],
